@@ -28,7 +28,9 @@ ENTRY = (
 )
 
 MAX_CHARS = 200
-OUTPUT_PATH = "/output/entry.txt"
+# Default output path; override with MAKEFUN_OUTPUT when testing locally
+# so a trial run does not need to write under /output.
+OUTPUT_PATH = os.environ.get("MAKEFUN_OUTPUT", "/output/entry.txt")
 
 
 def validate_entry(entry):
